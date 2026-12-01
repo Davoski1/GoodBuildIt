@@ -251,7 +251,7 @@ export const Hero: React.FC<HeroProps> = ({ registrationUrl, communityUrl }) => 
         <div className="hk-posterRow">
           <span className="hk-tag">
             <span className="hk-dot" />
-            Scholarship live · FUTMINNA (18+)
+            ₦150,000 Scholarship · Now Live
           </span>
           <span className="hk-tag">GoodBuild × GoodCash · Celo</span>
         </div>
@@ -266,7 +266,7 @@ export const Hero: React.FC<HeroProps> = ({ registrationUrl, communityUrl }) => 
           </span>
           <span className="hk-line">
             <span>
-              <span className="hk-big">Win ₦150K.</span>
+              <span className="hk-big">Get Scholarship.</span>
             </span>
           </span>
         </h1>
@@ -274,8 +274,8 @@ export const Hero: React.FC<HeroProps> = ({ registrationUrl, communityUrl }) => 
         {/* Footer Description + Community & Pre-Registration Buttons */}
         <div className="hk-posterFoot">
           <p>
-            Build the best GoodDollar app or game on Celo and win the ₦150,000 GoodBuild × GoodCash
-            scholarship. Open to FUTMINNA students (18+) — no coding skills required.
+            Build a GoodDollar application or game on Celo for the ₦150,000 GoodBuild × GoodCash
+            Scholarship — no coding skills required.
           </p>
 
           <div className="hk-posterActions">

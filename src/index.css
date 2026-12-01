@@ -256,9 +256,15 @@ body {
 
 .hk-posterTitle {
   color: #ffffff;
-  font-size: clamp(32px, 7.2vw, 112px);
+  font-size: clamp(20px, 5.6vw, 38px);
   font-weight: 900;
-  line-height: 0.9;
+  line-height: 0.92;
+}
+
+@media (min-width: 640px) {
+  .hk-posterTitle {
+    font-size: clamp(38px, 6.3vw, 90px);
+  }
 }
 
 .hk-line {
