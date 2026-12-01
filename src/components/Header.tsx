@@ -46,29 +46,11 @@ export const Header: React.FC<HeaderProps> = ({ scholarshipOnly = false }) => {
             Celo Mainnet &amp; Sepolia
           </span>
           <a
-            href="#/scholarship"
-            className="scholarship-nav-link"
-            style={{
-              fontSize: '13px',
-              fontWeight: 600,
-              color: 'var(--violet)',
-              textDecoration: 'none',
-              padding: '8px 16px',
-              borderRadius: '9999px',
-              border: '1.5px solid var(--violet-mist)',
-              background: 'rgba(89,46,129,0.06)',
-              transition: 'background 0.18s, border-color 0.18s',
-              whiteSpace: 'nowrap',
-            }}
-          >
-            🎓 Scholarship Track
-          </a>
-          <a
             href="#early-access"
             className="btn-primary"
             style={{ padding: '10px 22px', fontSize: '13px' }}
           >
-            Join Hackathon
+            Pre-register
           </a>
         </div>}
       </header>
@@ -77,15 +59,6 @@ export const Header: React.FC<HeaderProps> = ({ scholarshipOnly = false }) => {
           .header-network-pill {
             display: none !important;
           }
-        }
-        @media (max-width: 420px) {
-          .scholarship-nav-link {
-            display: none !important;
-          }
-        }
-        .scholarship-nav-link:hover {
-          background: rgba(89,46,129,0.12) !important;
-          border-color: var(--violet) !important;
         }
       `}</style>
     </div>

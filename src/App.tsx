@@ -1,41 +1,29 @@
-import React, { useMemo, useState } from 'react';
-import { Navigate, Routes, Route } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { InteractivePreview } from './components/InteractivePreview';
-import { Features } from './components/Features';
 import { Footer } from './components/Footer';
-import { ScholarshipPage } from './pages/ScholarshipPage';
 import { RegistrationPage } from './pages/RegistrationPage';
 
-const communityConfirmationKey = 'goodbuild_whatsapp_community_confirmed';
+const whatsappCommunityUrl = 'https://chat.whatsapp.com/Fnj14GKHLsh2wNkGCQjRmZ?s=cl&p=a&iam=2';
 
-const MainPage: React.FC<{ registrationUrl: string }> = ({ registrationUrl }) => (
-  <div style={{ position: 'relative', overflowX: 'hidden', minHeight: '100vh' }}>
+const MainPage: React.FC<{ registrationUrl: string; communityUrl: string }> = ({
+  registrationUrl,
+  communityUrl,
+}) => (
+  <div style={{ position: 'relative', overflowX: 'hidden', minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
     {/* Ambient background glows */}
     <div className="ambient-glow" style={{ top: '-100px', left: '50%', transform: 'translateX(-50%)' }} />
-    <div className="ambient-glow" style={{ top: '420px', right: '-150px', width: '450px', height: '450px' }} />
 
     <Header />
-    <main>
-      <Hero registrationUrl={registrationUrl} />
-      <InteractivePreview />
-      <Features />
+    <main style={{ flex: 1, display: 'flex', alignItems: 'center' }}>
+      <Hero registrationUrl={registrationUrl} communityUrl={communityUrl} />
     </main>
     <Footer />
   </div>
 );
 
 export const App: React.FC = () => {
-  const [communityConfirmed, setCommunityConfirmed] = useState(
-    () => typeof window !== 'undefined' && window.sessionStorage.getItem(communityConfirmationKey) === 'true'
-  );
-
-  const confirmCommunityMembership = () => {
-    window.sessionStorage.setItem(communityConfirmationKey, 'true');
-    setCommunityConfirmed(true);
-  };
-
   // Extract and construct attribution referral URL
   const registrationUrl = useMemo(() => {
     const baseFormUrl = 'https://fjpal2fsois0.jp.larksuite.com/share/base/form/shrjpIGaxxiqYdAo1G92c0z8VSf';
@@ -66,26 +54,19 @@ export const App: React.FC = () => {
     return baseFormUrl;
   }, []);
 
+  const landingElement = (
+    <MainPage registrationUrl={registrationUrl} communityUrl={whatsappCommunityUrl} />
+  );
+
   return (
     <Routes>
-      <Route path="/" element={<MainPage registrationUrl={registrationUrl} />} />
-      <Route
-        path="/scholarship"
-        element={
-          <ScholarshipPage
-            communityConfirmed={communityConfirmed}
-            onCommunityConfirmation={confirmCommunityMembership}
-          />
-        }
-      />
+      <Route path="/" element={landingElement} />
+      <Route path="/scholarship" element={landingElement} />
       <Route
         path="/registration"
-        element={
-          communityConfirmed
-            ? <RegistrationPage registrationUrl={registrationUrl} />
-            : <Navigate to="/scholarship" replace />
-        }
+        element={<RegistrationPage registrationUrl={registrationUrl} />}
       />
+      <Route path="*" element={landingElement} />
     </Routes>
   );
 };
